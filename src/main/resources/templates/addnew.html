@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" th:href="@{/style.css}" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <title>Add New Book Page</title>
+  </head>
+  <body>
+    <div class="container">
+      <!-- HEADER -->
+      <header class="header">
+        <h1>---------- ADD NEW BOOK ----------</h1>
+        <h2>springlove.com</h2>
+      </header>
+
+      <!-- SECTION -->
+      <section class="section section-add-new">
+        <form th:action="@{/dashboard/addnewbook}" th:object="${book}" method="post">
+
+          <input type="hidden" th:field="*{id}" />
+          
+          <div class="input-group input-group-lg">
+            <input type="text" class="form-control" placeholder="Book Title"
+              th:field="*{title}" />
+          </div>
+
+          <div class="input-group input-group-lg">
+            <input type="text" class="form-control" placeholder="Author"
+                   th:field="*{author}"/>
+          </div>
+
+          <div class="input-group input-group-lg">
+            <span class="input-group-text" id="basic-addon1">#</span>
+            <input type="text" class="form-control" placeholder="Page Number"
+                   th:field="*{page}"/>
+          </div>
+
+          <div class="input-group input-group-lg">
+            <span class="input-group-text" id="basic-addon1">Published</span>
+            <input type="text" class="form-control" placeholder="yyyy-MM-dd"
+                   th:field="*{publishedDate}"/>
+
+            <p class="text-danger mt-1"
+               th:if="${#fields.hasErrors('publishedDate')}"
+               th:errors="*{publishedDate}">
+            </p>
+          </div>
+
+          <div><hr /></div>
+
+          <div class="submit">
+            <button class="btn btn-primary btn-lg">
+              ACCEPT
+            </button>
+            <a th:href="@{/dashboard}" class="getback">GET BACK</a>
+          </div>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>
